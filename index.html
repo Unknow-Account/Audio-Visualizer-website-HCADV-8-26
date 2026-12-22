@@ -9,7 +9,22 @@
     <audio id="audio" controls></audio>
     <canvas id="canvas" width="800" height="300"></canvas>
     <script>
-        // 
+        const file=document.getElementById("file"); // The file they upload
+        const audio = document.getElementById("audio"); // Audio input for actual sound
+        const canvas = document.getElementById("canvas"); // Our canvas
+        const ctx = canvas.getContext("2d"); // The paint brush
+
+        file.onchange = () => {  // When file is uploaded, hence file is changed
+            if (!file.files.length) return;
+            // ! -> file.files.length -> "file" is our file, "files" is the files (list) that is chosen, "length" is how many files are in that list.
+            // if length is 0 (none is chosen), file.files.length is 0 aka false, ! changes to true so it returns nothing. 
+            // .length just returns how many files are there, not what they are.
+
+            audio.src = URL.createObjectURL(file.files[0]); 
+            // out of our files that is chosen, 0 is the first one, so we choose that
+            // createObjectURL creates a temp URL, something we can use the file at. like a name
+            // audio, the varb from the top is the audio player in html, we set the src (source) to that file!
+        };
     </script>
 </body>
 </html>
