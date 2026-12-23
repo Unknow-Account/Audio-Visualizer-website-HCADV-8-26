@@ -3,6 +3,7 @@
 }
 
 body {
+    /* bg stuff */
     background-color: black;
     background-image: url(bg.jpg);
     background-size: cover;
@@ -12,4 +13,19 @@ body {
     min-height: 100vh;
     min-width: 100vw;
 
+
+    
+    
+}
+
+#canvas{
+    margin-top: auto;
+    display: block;
+    height: 80vh; 
+    width: 100vw;
+    min-height: 500px;
+    
+    position: fixed;
+    bottom: 0;
+    left: 0;
 }

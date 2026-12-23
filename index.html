@@ -8,13 +8,16 @@
 <body>
     <input type="file" id="file" accept="audio/*">
     <audio id="audio" controls></audio> <!-- controls gives us the box thing (?) -->
-    <canvas id="canvas" height="300" style="width: 70vw;image-rendering: pixelated;"></canvas>
+    <canvas id="canvas"></canvas>
     <script>
         // Phase 1
         const file=document.getElementById("file"); // The file they upload
         const audio = document.getElementById("audio"); // Audio input for actual sound
         const canvas = document.getElementById("canvas"); // Our canvas
         const ctx = canvas.getContext("2d"); // The paint brush. we use this to make the stuff because it like pulls canvas commands so we can use it in our javascript I dont really know okay.
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = canvas.clientWidth * dpr;
+        canvas.height = canvas.clientHeight * dpr;
 
         file.onchange = () => {  // When file is uploaded, hence file is changed
             if (!file.files.length) return;
@@ -73,7 +76,7 @@
                 const height = Active[i]
                 // sets height to what one we are drawing rn
                 const silly = 2 // height of tip
-                ctx.fillStyle="#000000" // top tip color
+                ctx.fillStyle="#FFFFFF" // top tip color
                 ctx.fillRect(
                     i * barWidth, // the starting X val
                     canvas.height - height, // the y axis, aka height ish
