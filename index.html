@@ -13,7 +13,7 @@
         const file=document.getElementById("file"); // The file they upload
         const audio = document.getElementById("audio"); // Audio input for actual sound
         const canvas = document.getElementById("canvas"); // Our canvas
-        const ctx = canvas.getContext("2d"); // The paint brush
+        const ctx = canvas.getContext("2d"); // The paint brush. we use this to make the stuff because it like pulls canvas commands so we can use it in our javascript I dont really know okay.
 
         file.onchange = () => {  // When file is uploaded, hence file is changed
             if (!file.files.length) return;
@@ -28,7 +28,7 @@
         };
 
         // Phase 2
-        let AudioCtx; // interact (???)
+        let audioCtx; // interact (???)
         let analyzer; // Analyzer it self
         let data; // the data, maybe from the analyzer
 
@@ -42,11 +42,40 @@
                 source.connect(analyzer); // connects the analyzer to the audio (audio feed analyzer)
                 analyzer.connect(audioCtx.destination); // Sends to the speakers
                 analyzer.fftSize = 128; // the big boy, the math. only returns half so actually only 64
-                data = new Uint8Array(analyzer.frequencyBinCount); //
-                console.log(data);
+                data = new Uint8Array(analyzer.frequencyBinCount); // the stuff, array of frequencies.
             }
             audioCtx.resume();
+            draw();
         };
+
+        function draw() {
+            analyzer.getByteFrequencyData(data);
+
+            ctx.clearRect(0,0,canvas.width, canvas.height); // clears the canvas :paintbrush:
+            const barWidth = canvas.width / data.length; 
+            // gets the width bar, remember eariler how we used the .length to get how many files there are?
+            // Well we use that again to get how many data points there are. Softcoding >>> hardcoding
+
+            for (let i=0; i < data.length; i++) { 
+        // Loops through everything (the frequencies).
+        // i < data.length goes till everything. Since starts at [0]. A 64 would be i < 64 which  brings max till 63 < 64
+        // than adds i = i+1
+        // let i=0 sets i to 0 when we start, before all. Once per time we do this. (will repeat once ran again)
+                const height = data[i]
+                // sets height to what one we are drawing rn
+
+                ctx.fillRect(
+                    i * barWidth, // the starting X val
+                    canvas.height - height, // the y axis, aka height ish
+                    barWidth - 1, // how wide minus 1 for padding
+                    height, // from analyzer
+                )
+            }
+
+        requestAnimationFrame(draw); // repeatdely call the drawing, around Hz. Creates loop yk
+        }
+
+
     </script>
 </body>
 </html>
