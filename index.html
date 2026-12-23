@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Not a AV</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <input type="file" id="file" accept="audio/*">
     <audio id="audio" controls></audio> <!-- controls gives us the box thing (?) -->
-    <canvas id="canvas" height="300" style="width: 70vw;"></canvas>
+    <canvas id="canvas" height="300" style="width: 70vw;image-rendering: pixelated;"></canvas>
     <script>
         // Phase 1
         const file=document.getElementById("file"); // The file they upload
@@ -41,7 +42,8 @@
             // stuff
                 source.connect(analyzer); // connects the analyzer to the audio (audio feed analyzer)
                 analyzer.connect(audioCtx.destination); // Sends to the speakers
-                analyzer.fftSize = 128; // the big boy, the math. only returns half so actually only 64
+                analyzer.fftSize = 32768; // the big boy, the math. only returns half so actually only 64
+                analyzer.smoothingTimeConstant = 0.9;
                 data = new Uint8Array(analyzer.frequencyBinCount); // the stuff, array of frequencies.
             }
             audioCtx.resume();
@@ -52,9 +54,15 @@
             analyzer.getByteFrequencyData(data);
 
             ctx.clearRect(0,0,canvas.width, canvas.height); // clears the canvas :paintbrush:
-            const barWidth = canvas.width / data.length; 
+                    // removed first bar wifth calc due to the next one. it errors out
             // gets the width bar, remember eariler how we used the .length to get how many files there are?
             // Well we use that again to get how many data points there are. Softcoding >>> hardcoding
+
+            // data filterign becuse I dont like how much empty space there is :(
+            
+            const Active = Array.from(data).filter(value => value >= 5); // Filters out stuff below 5
+
+            const barWidth = canvas.width/ Active.length; // re does barWidth
 
             for (let i=0; i < data.length; i++) { 
         // Loops through everything (the frequencies).
@@ -62,7 +70,7 @@
         // than adds i = i+1
         // let i=0 sets i to 0 when we start, before all. Once per time we do this. (will repeat once ran again)
 
-                const height = data[i]
+                const height = Active[i]
                 // sets height to what one we are drawing rn
                 const silly = 2 // height of tip
                 ctx.fillStyle="#000000" // top tip color
@@ -73,7 +81,7 @@
                     silly, // from analyzer
                 )
 
-                ctx.fillStyle="#ef4444" // bottom bar
+                ctx.fillStyle=ctx.fillStyle = `hsl(${(height/255)*360}, 80%, 60%)`;// bottom bar
                 ctx.fillRect(
                     i*barWidth,
                     canvas.height-height + silly, // top left
