@@ -6,8 +6,10 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="controls">
     <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio> <!-- controls gives us the box thing (?) -->
+    <audio id="audio" controls id="controller"></audio> <!-- controls gives us the box thing (?) -->
+</div>
     <canvas id="canvas"></canvas>
     <script>
         // Phase 1
@@ -79,7 +81,7 @@
                 ctx.fillStyle="#FFFFFF" // top tip color
                 ctx.fillRect(
                     i * barWidth, // the starting X val
-                    canvas.height - height, // the y axis, aka height ish
+                    (canvas.height - height*2.5), // the y axis, aka height ish
                     barWidth, // how wide minus 1 for padding
                     silly, // from analyzer
                 )
@@ -87,7 +89,7 @@
                 ctx.fillStyle=ctx.fillStyle = `hsl(${(height/255)*360}, 80%, 60%)`;// bottom bar
                 ctx.fillRect(
                     i*barWidth,
-                    canvas.height-height + silly, // top left
+                    canvas.height-height*2.5 + silly, // top left
                     barWidth, // spread right
                     canvas.height, // pulls down
                 )

@@ -29,3 +29,42 @@ body {
     bottom: 0;
     left: 0;
 }
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    gap: 25px;
+}
+
+#file{
+    color: #cbd4e1;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10x;
+    padding: 6px 12px 6px 6px;
+}
+#file::file-selector-button {
+    background: #0e203d;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 3px;
+    padding-right: 3px;
+}
+#file::file-selector-button:hover{
+    background:#0f2553;
+}
+
+#audio {
+    height:38px;
+    border-radius: 16px;
+    background-color: #1a1a1a;
+}
+
+audio::-webkit-media-controls-panel {
+    background-color:#1a1a1a;
+}
