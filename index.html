@@ -6,9 +6,10 @@
 </head>
 <body>
     <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
+    <audio id="audio" controls></audio> <!-- controls gives us the box thing (?) -->
     <canvas id="canvas" width="800" height="300"></canvas>
     <script>
+        // Phase 1
         const file=document.getElementById("file"); // The file they upload
         const audio = document.getElementById("audio"); // Audio input for actual sound
         const canvas = document.getElementById("canvas"); // Our canvas
@@ -24,6 +25,27 @@
             // out of our files that is chosen, 0 is the first one, so we choose that
             // createObjectURL creates a temp URL, something we can use the file at. like a name
             // audio, the varb from the top is the audio player in html, we set the src (source) to that file!
+        };
+
+        // Phase 2
+        let AudioCtx; // interact (???)
+        let analyzer; // Analyzer it self
+        let data; // the data, maybe from the analyzer
+
+        audio.onplay = () => { // upon playing the song
+            if (!audioCtx) {  // make sure everything only runs once
+            // Creating
+                audioCtx = new AudioContext(); // creates browser-audio connection
+                const source = audioCtx.createMediaElementSource(audio); // the audio source
+                analyzer = audioCtx.createAnalyser();
+            // stuff
+                source.connect(analyzer); // connects the analyzer to the audio (audio feed analyzer)
+                analyzer.connect(audioCtx.destination); // Sends to the speakers
+                analyzer.fftSize = 128; // the big boy, the math. only returns half so actually only 64
+                data = new Uint8Array(analyzer.frequencyBinCount); //
+                console.log(data);
+            }
+            audioCtx.resume();
         };
     </script>
 </body>
