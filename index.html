@@ -7,7 +7,7 @@
 <body>
     <input type="file" id="file" accept="audio/*">
     <audio id="audio" controls></audio> <!-- controls gives us the box thing (?) -->
-    <canvas id="canvas" width="800" height="300"></canvas>
+    <canvas id="canvas" height="300" style="width: 70vw;"></canvas>
     <script>
         // Phase 1
         const file=document.getElementById("file"); // The file they upload
@@ -61,21 +61,29 @@
         // i < data.length goes till everything. Since starts at [0]. A 64 would be i < 64 which  brings max till 63 < 64
         // than adds i = i+1
         // let i=0 sets i to 0 when we start, before all. Once per time we do this. (will repeat once ran again)
+
                 const height = data[i]
                 // sets height to what one we are drawing rn
-
+                const silly = 2 // height of tip
+                ctx.fillStyle="#000000" // top tip color
                 ctx.fillRect(
                     i * barWidth, // the starting X val
                     canvas.height - height, // the y axis, aka height ish
-                    barWidth - 1, // how wide minus 1 for padding
-                    height, // from analyzer
+                    barWidth, // how wide minus 1 for padding
+                    silly, // from analyzer
+                )
+
+                ctx.fillStyle="#ef4444" // bottom bar
+                ctx.fillRect(
+                    i*barWidth,
+                    canvas.height-height + silly, // top left
+                    barWidth, // spread right
+                    canvas.height, // pulls down
                 )
             }
 
         requestAnimationFrame(draw); // repeatdely call the drawing, around Hz. Creates loop yk
         }
-
-
     </script>
 </body>
 </html>
